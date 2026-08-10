@@ -1,6 +1,6 @@
 # CNN-Project
 This is a project which uses simple coding to create a convolutional neural network to recognize hand-writing numbers.
-
+ * For Image MNIST-M, you should download the image files manually, and put the image in the files, by following the path in the code. *
 There are some parameters you'd better to know before you begin to running it.
 ```
 layers: Change the numbers of layers in the networks.
