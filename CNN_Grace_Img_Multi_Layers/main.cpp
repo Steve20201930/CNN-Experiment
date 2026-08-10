@@ -6,19 +6,19 @@
 #include "stb_image.h"
 using namespace std;
 
-const int layers = 4;
+const int layers = 3;
 const int h = 28, w = 28;
-const int k = 16, kh = 4, kw = 4;
+const int k = 64, kh = 4, kw = 4;
 const int mph = 4, mpw = 4; //The value must be checked manually by controller
 bool manual = 0; //Switch controller
 int num = 50000;
-int epoch = 50000;
-int lenth = 15; //Numbers of showing Conv in ASCII
+int epoch = 200000;
+int lenth = (k > 20) ? 20 : k; //Numbers of showing Conv in ASCII
 
 void input(float (&origin)[h][w], bool &con){
     int m;
     cin >> m;
-    string str_path = "mnist/" + to_string(m) + ".jpg";
+    string str_path = "CNNtraining/mnist/" + to_string(m) + ".jpg";
     int width, height, channels;
     
     unsigned char* image=stbi_load(str_path.c_str(), &width, &height, &channels,0);
@@ -53,8 +53,8 @@ void input(float (&origin)[h][w], bool &con){
 }
 
 void auto_input(float (&origin)[h][w], int &ans, int m, bool &con){
-    string str_path = "mnistm/" + to_string(m) + ".jpg";
-    string str_label = "trainingset_label.txt";
+    string str_path = "CNNtraining/mnistm/" + to_string(m) + ".jpg";
+    string str_label = "CNNtraining/trainingset_label.txt";
     int width, height, channels;
 
     unsigned char* image=stbi_load(str_path.c_str(), &width, &height, &channels,0);
@@ -107,7 +107,7 @@ void auto_input(float (&origin)[h][w], int &ans, int m, bool &con){
 void load_image(float (&origin)[h][w], bool &con){
     string m;
     cin >> m;
-    string str_path = "mnistm/" + m + ".jpg";
+    string str_path = "CNNtraining/mnistm/" + m + ".jpg";
     int width, height, channels;
     unsigned char* image=stbi_load(str_path.c_str(), &width, &height, &channels,0);
     if(image==nullptr){
@@ -291,9 +291,9 @@ void softmaxlize(float (&fc)[10], float (&res)[10]){
     }
 }
 void read(float (&kernels)[layers][k][k][kh][kw], float (&weight)[10][k*mph*mpw], float (&bias)[10]){
-    ifstream file1("database_kernel.txt");
-    ifstream file2("database_weight.txt");
-    ifstream file3("database_bias.txt");
+    ifstream file1("CNNtraining/database_kernel.txt");
+    ifstream file2("CNNtraining/database_weight.txt");
+    ifstream file3("CNNtraining/database_bias.txt");
     string get = "";
     float *ptr1 = &kernels[0][0][0][0][0];
     float *ptr2 = &weight[0][0];
@@ -317,10 +317,11 @@ void read(float (&kernels)[layers][k][k][kh][kw], float (&weight)[10][k*mph*mpw]
     file2.close();
     file3.close();
 }
+
 void save(float (&kernels)[layers][k][k][kh][kw], float (&weight)[10][k*mph*mpw], float (&bias)[10]){
-    ofstream file1("database_kernel.txt");
-    ofstream file2("database_weight.txt");
-    ofstream file3("database_bias.txt");
+    ofstream file1("CNNtraining/database_kernel.txt");
+    ofstream file2("CNNtraining/database_weight.txt");
+    ofstream file3("CNNtraining/database_bias.txt");
     float *ptr1 = &kernels[0][0][0][0][0];
     float *ptr2 = &weight[0][0];
     float *ptr3 = &bias[0];
@@ -339,7 +340,7 @@ void save(float (&kernels)[layers][k][k][kh][kw], float (&weight)[10][k*mph*mpw]
     file3.close();
 }
 void save_record(int correct, int record){
-    ofstream file4("Record.txt", ios::app);
+    ofstream file4("CNNtraining/Record.txt", ios::app);
     file4 << to_string(float(correct)/float(record)) <<endl;
     file4.close();
 }
@@ -472,7 +473,7 @@ int main()
             }
         }
         cout << '[' << final << ']';
-        if(!manual) cout <<'<' << ans << "> " << (float)correct * 100 / (float)(e % record) << '%' <<endl;
+        if(!manual) cout <<'<' << ans << "> " << (float)correct * 100 / (float)(e % record) << "% " << 'L' << layers << 'K' << k<<endl;
         /*Recording*/
         if(final == ans && !manual){
             correct++;
