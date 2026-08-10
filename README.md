@@ -18,5 +18,4 @@ epoch: The numbers of training processes.
 
 # Effiency Experiment
 <img width="2066" height="427" alt="9EA4058D-7454-4716-B122-A167547D8F53_1_201_a" src="https://github.com/user-attachments/assets/e3f8acc5-4fc1-4ece-b5b3-80350fbe3ed6" />
-<img width="474" height="1430" alt="Screenshot 2026-08-10 at 15 27 23" src="https://github.com/user-attachments/assets/0e056719-4f87-47e2-beac-7d6f22ec5d73" />
-<img width="614" height="1372" alt="Screenshot 2026-08-10 at 15 27 05" src="https://github.com/user-attachments/assets/9a030701-68d4-4903-8c16-8f2d5deb130c" />
+<img width="1026" height="1430" alt="Screenshot 2026-08-10 at 15 30 39" src="https://github.com/user-attachments/assets/1af6b8dc-fe19-4ec8-b024-cb929dd09240" />
